@@ -9,9 +9,6 @@ const page = () => {
       <div className="">
         <CardSwap />
       </div>
-      <div className="hidden">
-        <CardSwap />
-      </div>
     </div>
   );
 };
