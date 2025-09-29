@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import './MetallicPaint.css';
 
 type ShaderParams = {
   patternScale: number;
@@ -561,5 +562,5 @@ export default function MetallicPaint({
     };
   }, [gl, uniforms, imageData]);
 
-  return <canvas ref={canvasRef} className="block w-full h-full object-contain" />;
+  return <canvas ref={canvasRef} className="paint-container" />;
 }
