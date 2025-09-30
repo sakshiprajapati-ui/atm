@@ -6,7 +6,7 @@ const page = () => {
   return (
     <div>
       <HeroBanner />
-      <div className="">
+      <div className="max-w-full">
         <CardSwap />
       </div>
     </div>
