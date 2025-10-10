@@ -26,7 +26,7 @@ export default function Scene() {
             -1000,
             1000,
           ]}
-          position={[0, 0, 2]}
+          position={[0, 0, 0]}
         />
         <Model />
       </Canvas>

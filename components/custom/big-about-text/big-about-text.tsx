@@ -2,6 +2,7 @@
 import { TimelineContent } from "./timeline-animation";
 import { Zap } from "lucide-react";
 import { useRef } from "react";
+import Link from "next/link";
 
 export default function AboutSection2() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -36,8 +37,8 @@ export default function AboutSection2() {
     },
   };
   return (
-    <section className="py-32 px-4 bg-gray-50 ">
-      <div className="max-w-6xl mx-auto" ref={heroRef}>
+    <section className="py-16 px-4 bg-gray-50 ">
+      <div className="max-w-5xl mx-auto" ref={heroRef}>
         <div className="flex flex-col lg:flex-row items-start gap-8">
           {/* Right side - Content */}
           <div className="flex-1">
@@ -54,7 +55,7 @@ export default function AboutSection2() {
                 animationNum={1}
                 timelineRef={heroRef}
                 customVariants={textVariants}
-                className="text-blue-600 border-2 border-blue-500 inline-block xl:h-16  border-dotted px-2 rounded-md"
+                className="text-blue-600 border-2 border-blue-500 inline-block h-[30px] xl:h-13 border-dotted px-2"
               >
                 rethinking
               </TimelineContent>{" "}
@@ -65,7 +66,7 @@ export default function AboutSection2() {
                 animationNum={2}
                 timelineRef={heroRef}
                 customVariants={textVariants}
-                className="text-orange-600 border-2 border-orange-500 inline-block xl:h-16 border-dotted px-2 rounded-md"
+                className="text-orange-600 border-2 border-orange-500 inline-block h-[30px] xl:h-13 border-dotted px-2"
               >
                 challenge
               </TimelineContent>{" "}
@@ -75,7 +76,7 @@ export default function AboutSection2() {
                 animationNum={3}
                 timelineRef={heroRef}
                 customVariants={textVariants}
-                className="text-green-600 border-2 border-green-500 inline-block xl:h-16 border-dotted px-2 rounded-md"
+                className="text-green-600 border-2 border-green-500 inline-block h-[30px] xl:h-13 border-dotted px-2"
               >
                 work for you.
               </TimelineContent>
@@ -95,16 +96,18 @@ export default function AboutSection2() {
                 <div className=" text-gray-600  ">Founder, ATMNC</div>
               </TimelineContent>
 
-              <TimelineContent
-                as="button"
-                animationNum={5}
-                timelineRef={heroRef}
-                customVariants={textVariants}
-                className="bg-blue-600 gap-2 font-medium shadow-lg shadow-blue-600 text-white h-12 px-4 rounded-full text-sm inline-flex items-center cursor-pointer"
-              >
-                <Zap fill="white" size={16} />
-                About ATM
-              </TimelineContent>
+              <Link href="/about" className="mr-8">
+                <TimelineContent
+                  as="button"
+                  animationNum={5}
+                  timelineRef={heroRef}
+                  customVariants={textVariants}
+                  className="bg-black gap-2 font-medium  text-white h-12 px-4 text-sm inline-flex items-center cursor-pointer"
+                >
+                  <Zap fill="white" size={16} />
+                  About ATM
+                </TimelineContent>
+              </Link>
             </div>
           </div>
         </div>
