@@ -58,8 +58,8 @@ export default function AboutSection2() {
               >
                 rethinking
               </TimelineContent>{" "}
-              vehicle charging to be more reliable and always you-first. Our
-              goal is to continually raise the bar and{" "}
+              wesbsites to be more reliable and always you-first. Our goal is to
+              continually raise the bar and{" "}
               <TimelineContent
                 as="span"
                 animationNum={2}
