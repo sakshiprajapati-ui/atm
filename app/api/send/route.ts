@@ -1,8 +1,18 @@
 import { NextResponse } from 'next/server';
 
 export async function POST(req: Request) {
-  const { Resend } = await import('resend'); // 👈 dynamic import
-  const resend = new Resend(process.env.RESEND_API_KEY);
+  // Dynamic import ensures the module loads only at runtime — not during build
+  const resendModule = await import('resend').catch(() => null);
+
+  if (!resendModule) {
+    return NextResponse.json(
+      { success: false, error: 'Failed to load Resend module' },
+      { status: 500 }
+    );
+  }
+
+  const { Resend } = resendModule;
+  const resend = new Resend(process.env.RESEND_API_KEY || '');
 
   try {
     const body = await req.json();
@@ -13,7 +23,7 @@ export async function POST(req: Request) {
     }
 
     const data = await resend.emails.send({
-      from: 'onboarding@resend.dev',
+      from: 'onboarding@resend.dev', // must be verified in Resend dashboard
       to,
       subject,
       html: `<p>${message}</p>`,
@@ -21,7 +31,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ success: true, data });
   } catch (error) {
-    console.error(error);
+    console.error('Email send failed:', error);
     return NextResponse.json(
       { success: false, error: (error as Error).message },
       { status: 500 }
