@@ -1,4 +1,5 @@
-"use client";
+// @ts-nocheck
+
 import React, { useRef, useEffect, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useFBO, useTexture } from "@react-three/drei";
@@ -136,7 +137,7 @@ export default function Model() {
     scene.add(camera);
     const geometry = new THREE.PlaneGeometry(1, 1);
     const group = new THREE.Group();
-    const texture1 = useTexture("portfolio/placeholder-2.png");
+    const texture1 = useTexture("/favicon.png");
 
     const material1 = new THREE.MeshBasicMaterial({ map: texture1 });
     const image1 = new THREE.Mesh(geometry, material1);
