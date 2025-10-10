@@ -137,7 +137,7 @@ export default function Model() {
     scene.add(camera);
     const geometry = new THREE.PlaneGeometry(1, 1);
     const group = new THREE.Group();
-    const texture1 = useTexture("/favicon.png");
+    const texture1 = useTexture("/images/background.jpg");
 
     const material1 = new THREE.MeshBasicMaterial({ map: texture1 });
     const image1 = new THREE.Mesh(geometry, material1);
