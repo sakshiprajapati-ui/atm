@@ -48,6 +48,8 @@ import { ShimmerButton } from "@/components/magicui/shimmer-button";
 import Mobiletoggle from "@/components/custom/Mobiletoggle/Mobiletoggle";
 
 import Image from "next/image";
+import { MagicCard } from "@/components/magicui/magic-card";
+import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
 
 // Simple theme toggle without providers. Adds/removes the `dark` class on <html>.
 function ThemeToggle() {
@@ -108,23 +110,34 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/99">
-      <div className=" mx-auto flex h-16 items-center justify-between gap-3 px-4 py-10">
+      <div className=" mx-auto flex h-16 items-center justify-between gap-3 px-4 sm:px-8 py-10">
         {/* Left: Logo + Mobile Menu */}
         <div className="sm:min-w-[300px] flex items-center gap-2">
-          <Link href="/" className="group inline-flex items-center gap-4">
-            <div className="relative grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary/60 text-primary-foreground shadow-sm">
+          <Link href="/" className="group inline-flex items-center gap-2">
+            <div className="relative grid h-7 w-7 place-items-center ">
               <Image
-                src="favicon.svg"
+                src="/favicon.svg"
                 alt="Company Logo"
-                width={200}
+                width={80}
                 height={80}
+                className="flex dark:hidden"
+              />
+              <Image
+                src="/favicon-white.svg"
+                alt="Company Logo"
+                width={80}
+                height={80}
+                className="hidden dark:flex"
               />
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="uppercase tracking-wide text-md font-bold hidden md:block">
-                Ankush Tripathi & Media
+            <div className="flex flex-col gap-0 items-baseline">
+              <span className=" tracking-wider text-sm sm:text-base md:text-xl font-medium block md:block">
+                ATM&Co.
               </span>
-              <Badge variant="secondary" className="hidden text-[10px]  ">
+              <Badge
+                variant="secondary"
+                className="text-[8px] px-[4px] py-[0px] hidden"
+              >
                 ⚡Bolt
               </Badge>
             </div>
@@ -152,30 +165,51 @@ export default function SiteHeader() {
                 <NavigationMenuContent className="p-4">
                   <div className="grid w-[500px] grid-cols-2 gap-3">
                     <ProductCard
-                      title="Starter"
-                      description="Everything you need to kick off."
-                      href="#starter"
+                      title="Website & App Development"
+                      description="We build fast, scalable, user-focused websites & apps."
+                      href="/services/website-and-app-development"
+                      outerstyle="border-l"
                     />
                     <ProductCard
-                      title="Pro Suite"
-                      description="Advanced tools for teams."
-                      href="#pro"
+                      title="Digital Marketing & SEO"
+                      description="We craft campaigns boosting brand reach and business ROI."
+                      href="/services/digital-marketing-and-seo"
+                      outerstyle="border-l"
                     />
                     <ProductCard
-                      title="Automation"
-                      description="Save time with workflows."
-                      href="#automation"
+                      title="Photograpy & Video Editing"
+                      description="Photography and videography that tell powerful stories."
+                      href="/services/photography-and-video-editing"
+                      outerstyle="border-l"
                     />
                     <ProductCard
-                      title="Integrations"
-                      description="Connect your favorite apps."
-                      href="#integrations"
+                      title="Building MVPs & Prototypes"
+                      description="Building MVPs and prototypes to test ideas and launch faster."
+                      href="/services/mvps-and-prototypes"
+                      outerstyle="border-l"
+                    />
+                    <ProductCard
+                      title="UI/UX & Graphic Designing"
+                      description="Seamless UI/UX and graphics that enhance brand presence."
+                      href="/services/ui-ux-and-graphics-designing"
+                      outerstyle="border-l"
+                    />
+                    <ProductCard
+                      title="Branding & PR Management"
+                      description="We build brands, & manage PR that shape public perception."
+                      href="/services/branding-and-pr-management"
+                      outerstyle="border-l"
                     />
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <NavLink href="/contact" className="tracking-widest">
+                <NavLink href="/events" className="tracking-widest">
+                  EVENTS
+                </NavLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavLink href="/contact-us" className="tracking-widest">
                   CONTACT
                 </NavLink>
               </NavigationMenuItem>
@@ -185,16 +219,19 @@ export default function SiteHeader() {
 
         {/* Right: Actions */}
         <div className="xl:min-w-[300px] flex justify-end items-center gap-2">
-          <div className=" items-center gap-2 flex">
-            <ThemeToggle />
+          <div className=" items-center gap-2 flex pr-4 cursor-pointer">
+            <AnimatedThemeToggler className="cursor-pointer" />
           </div>
 
-          <div className="block xl:hidden">
+          <div className="block xl:hidden ">
             <Mobiletoggle />
           </div>
-          <ShimmerButton className="text-white dark:text-white py-2 px-4 tracking-wider text-md text-sm sm:text-md">
-            + QUOTE
-          </ShimmerButton>
+
+          <Link href="/new-quote">
+            <ShimmerButton className="text-white dark:text-white py-2 px-4 tracking-wider text-md text-sm sm:text-md">
+              + QUOTE
+            </ShimmerButton>
+          </Link>
         </div>
       </div>
     </header>
@@ -205,30 +242,26 @@ function ProductCard({
   title,
   description,
   href,
+  outerstyle,
 }: {
   title: string;
   description: string;
   href: string;
+  outerstyle: string;
 }) {
   return (
-    <Link
-      href={href}
-      className="group rounded-xl border p-4 transition-all hover:shadow-sm"
-    >
-      <div className="flex items-start justify-between">
-        <div>
-          <h4 className="text-sm font-semibold leading-none tracking-tight">
-            {title}
-          </h4>
-          <p className="mt-1 text-xs text-muted-foreground">{description}</p>
+    <Link href={href} className="">
+      <div
+        className={`${outerstyle} group rounded-md  p-4 transition-all hover:shadow-sm w-[240px]`}
+      >
+        <div className="flex items-start justify-between">
+          <div>
+            <h4 className="text-sm font-medium leading-none tracking-tight">
+              {title}
+            </h4>
+            <p className="mt-2 text-xs text-muted-foreground">{description}</p>
+          </div>
         </div>
-        <div className="grid h-8 w-8 place-items-center rounded-lg bg-muted/70">
-          <Sparkles className="h-4 w-4" />
-        </div>
-      </div>
-      <div className="mt-3 inline-flex items-center text-xs font-medium text-primary">
-        Learn more
-        <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
       </div>
     </Link>
   );
